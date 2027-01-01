@@ -52,6 +52,8 @@ const problemSchema = new mongoose.Schema(
       type: [testCaseSchema],
       default: [],
     },
+    timeLimitMs: { type: Number, default: 2000 },
+    memoryLimitMb: { type: Number, default: 256 },
     starterCode: {
       Java: { type: String, default: "" },
       C: { type: String, default: "" },

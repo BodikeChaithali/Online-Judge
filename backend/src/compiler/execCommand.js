@@ -1,68 +1,46 @@
 import { Writable } from "stream";
 
-const MAX_OUTPUT_CHARS = 1024 * 1024;
+const MAX_BYTES = 10 * 1024 * 1024;
 
-export const execCommand = async (container, command) => {
+export const execCommand = async (container, cmd, timeoutMs) => {
   const exec = await container.exec({
-    Cmd: ["bash", "-c", command],
+    Cmd: cmd,
     AttachStdout: true,
     AttachStderr: true,
   });
-
   const stream = await exec.start({});
 
-  let output = "";
-  let outputTooLarge = false;
-
+  const chunks = [];
+  let size = 0;
   const writable = new Writable({
     write(chunk, encoding, callback) {
-      if (!outputTooLarge) {
-        output += chunk.toString();
-        if (output.length > MAX_OUTPUT_CHARS) {
-          outputTooLarge = true;
-          output = "";
-        }
-      }
+      size += chunk.length;
+      if (size <= MAX_BYTES) chunks.push(chunk);
       callback();
     },
   });
-
   container.modem.demuxStream(stream, writable, writable);
 
   return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      stream.destroy();
+      reject(new Error("Internal Error"));
+    }, timeoutMs);
+
     stream.on("end", async () => {
+      clearTimeout(timer);
       try {
-        if (outputTooLarge) {
-          return reject(
-            new Error("Runtime Error: Output limit exceeded (over 1 MB)"),
-          );
-        }
-
-        const inspect = await exec.inspect();
-        const exitCode = inspect.ExitCode;
-
-        if (exitCode === 0) {
-          return resolve(output.trim());
-        }
-
-        if (exitCode === 124) {
-          return reject(new Error("Time Limit Exceeded"));
-        }
-
-        if (exitCode === 137) {
-          return reject(new Error("Memory Limit Exceeded"));
-        }
-
-        if (output.trim() === "") {
-          return reject(new Error("Internal Error"));
-        }
-
-        return reject(new Error(output.trim()));
+        const { ExitCode } = await exec.inspect();
+        if (ExitCode === 137) return reject(new Error("Memory Limit Exceeded"));
+        if (ExitCode !== 0) return reject(new Error("Internal Error"));
+        resolve(Buffer.concat(chunks).toString());
       } catch (err) {
         reject(err);
       }
     });
-
-    stream.on("error", reject);
+    stream.on("error", (err) => {
+      clearTimeout(timer);
+      reject(err);
+    });
   });
 };

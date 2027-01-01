@@ -1,3 +1,5 @@
+import SubmissionDetails from "./SubmissionDetails";
+
 export default function SubmissionModal({
   selectedSubmission,
   setSelectedSubmission,
@@ -18,6 +20,7 @@ export default function SubmissionModal({
             ✕
           </button>
         </div>
+        <SubmissionDetails submission={selectedSubmission} />
         <pre className="submission-code">{selectedSubmission.code}</pre>
       </div>
     </div>

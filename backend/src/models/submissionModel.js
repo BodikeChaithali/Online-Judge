@@ -34,6 +34,7 @@ const submissionSchema = new mongoose.Schema(
         "Time Limit Exceeded",
         "Memory Limit Exceeded",
         "Internal Error",
+        "Output Limit Exceeded",
       ],
       default: "Pending",
     },
@@ -41,6 +42,24 @@ const submissionSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    passedTests: { type: Number, default: 0 },
+    totalTests: { type: Number, default: 0 },
+    runtimeMs: Number,
+    totalTimeMs: Number,
+    memoryKb: Number,
+    timeLimitMs: Number,
+    memoryLimitMb: Number,
+    errorMessage: { type: String, default: "" },
+    testResults: [
+      {
+        _id: false,
+        testNumber: Number,
+        status: String,
+        timeMs: Number,
+        memoryKb: Number,
+        message: String,
+      },
+    ],
   },
   
   {

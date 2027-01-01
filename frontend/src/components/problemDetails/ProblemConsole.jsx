@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import SubmissionDetails from "./SubmissionDetails";
 
 export default function ProblemConsole({
   showSubmissionStatus,
@@ -22,12 +23,7 @@ export default function ProblemConsole({
           <span>Submission Status</span>
         </div>
         <div className="console-body submission-status">
-          <p>
-            <strong>Status:</strong> {submissionStatus.status}
-          </p>
-          <p>
-            <strong>Verdict:</strong> {submissionStatus.verdict || "-"}
-          </p>
+          <SubmissionDetails submission={submissionStatus} />
         </div>
       </div>
     );

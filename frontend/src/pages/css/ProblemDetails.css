@@ -608,3 +608,14 @@
   padding: 4px 10px;
   border-radius: 6px;
 }
+
+.console-body.submission-status { overflow: auto; }
+.submission-modal { max-height: 85vh; overflow: auto; }
+.test-table { width: 100%; border-collapse: collapse; }
+.test-table th, .test-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+.judge-error { white-space: pre-wrap; max-height: 220px; overflow: auto; }
+.status-badge.output-limit-exceeded { background: #b45309; color: #fff; }

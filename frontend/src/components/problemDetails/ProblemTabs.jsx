@@ -91,13 +91,19 @@ export default function ProblemTabs({
                     </span>
                     <span className="language-badge">{sub.language}</span>
                   </div>
+                  {sub.totalTests > 0 && (
+                    <p>
+                      {sub.passedTests}/{sub.totalTests} passed · {sub.runtimeMs ?? "-"} ms ·{" "}
+                      {sub.memoryKb ? `${(sub.memoryKb / 1024).toFixed(1)} MB` : "-"}
+                    </p>
+                  )}
                   <div className="submission-bottom">
                     <span>{new Date(sub.createdAt).toLocaleString()}</span>
                     <button
                       className="view-code-btn"
                       onClick={() => setSelectedSubmission(sub)}
                     >
-                      View Code
+                      View Details
                     </button>
                   </div>
                 </div>
