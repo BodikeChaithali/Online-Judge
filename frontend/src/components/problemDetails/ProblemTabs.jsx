@@ -1,8 +1,18 @@
+import EditorialTab from "./EditorialTab";
+
+const TABS = [
+  ["description", "Description"],
+  ["submissions", "Submissions"],
+  ["editorial", "Editorial"],
+  ["ai-review", "AI Review"],
+];
+
 export default function ProblemTabs({
   activeTab,
   setActiveTab,
   problem,
   user,
+  language,
   submissions,
   setSelectedSubmission,
   aiReview,
@@ -12,24 +22,15 @@ export default function ProblemTabs({
   return (
     <>
       <div className="tabs">
-        <button
-          className={activeTab === "description" ? "active-tab" : ""}
-          onClick={() => setActiveTab("description")}
-        >
-          Description
-        </button>
-        <button
-          className={activeTab === "submissions" ? "active-tab" : ""}
-          onClick={() => setActiveTab("submissions")}
-        >
-          Submissions
-        </button>
-        <button
-          className={activeTab === "ai-review" ? "active-tab" : ""}
-          onClick={() => setActiveTab("ai-review")}
-        >
-          AI Review
-        </button>
+        {TABS.map(([key, label]) => (
+          <button
+            key={key}
+            className={activeTab === key ? "active-tab" : ""}
+            onClick={() => setActiveTab(key)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
       <div className="problem-content">
         {activeTab === "description" ? (
@@ -93,8 +94,11 @@ export default function ProblemTabs({
                   </div>
                   {sub.totalTests > 0 && (
                     <p>
-                      {sub.passedTests}/{sub.totalTests} passed · {sub.runtimeMs ?? "-"} ms ·{" "}
-                      {sub.memoryKb ? `${(sub.memoryKb / 1024).toFixed(1)} MB` : "-"}
+                      {sub.passedTests}/{sub.totalTests} passed ·{" "}
+                      {sub.runtimeMs ?? "-"} ms ·{" "}
+                      {sub.memoryKb
+                        ? `${(sub.memoryKb / 1024).toFixed(1)} MB`
+                        : "-"}
                     </p>
                   )}
                   <div className="submission-bottom">
@@ -110,6 +114,14 @@ export default function ProblemTabs({
               ))
             )}
           </div>
+        ) : activeTab === "editorial" ? (
+          <EditorialTab
+            key={problem.id}
+            problemId={problem.id}
+            user={user}
+            language={language}
+            refreshKey={`${submissions.length}-${submissions[0]?.status}`}
+          />
         ) : (
           <div className="ai-review-tab">
             {reviewLoading ? (

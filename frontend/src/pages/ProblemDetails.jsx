@@ -150,6 +150,7 @@ export default function ProblemDetails() {
               setActiveTab={setActiveTab}
               problem={problem}
               user={user}
+              language={language}
               submissions={submissions}
               setSelectedSubmission={setSelectedSubmission}
               aiReview={aiReview}

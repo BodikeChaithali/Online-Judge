@@ -1,8 +1,8 @@
-import dotenv from 'dotenv';
+import dotenv from "dotenv";
 dotenv.config();
-import express from 'express';
-import authRoutes from './src/routes/authRoutes.js';
-import connectDB from './src/database/db.js';
+import express from "express";
+import authRoutes from "./src/routes/authRoutes.js";
+import connectDB from "./src/database/db.js";
 import cors from "cors";
 import compilerRoutes from "./src/routes/compilerRoutes.js";
 import draftRoutes from "./src/routes/draftRoutes.js";
@@ -11,6 +11,7 @@ import aiReviewRoutes from "./src/routes/aiReviewRoutes.js";
 import leaderboardRoutes from "./src/routes/leaderboardRoutes.js";
 import profileRoutes from "./src/routes/profileRoutes.js";
 import problemRoutes from "./src/routes/problemRoutes.js";
+import editorialRoutes from "./src/routes/editorialRoutes.js"; // NEW
 import Submission from "./src/models/submissionModel.js";
 import cookieParser from "cookie-parser";
 import { verifyEmailTransport } from "./src/utils/sendEmail.js";
@@ -25,19 +26,20 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
     credentials: true,
-  })
+  }),
 );
 
-app.use('/', authRoutes);
-app.use('/', compilerRoutes);
-app.use('/', draftRoutes);
+app.use("/", authRoutes);
+app.use("/", compilerRoutes);
+app.use("/", draftRoutes);
 app.use("/", submissionRoutes);
 app.use("/", aiReviewRoutes);
 app.use("/", leaderboardRoutes);
 app.use("/", profileRoutes);
 app.use("/", problemRoutes);
+app.use("/", editorialRoutes); // NEW
 
 const startServer = async () => {
   try {
